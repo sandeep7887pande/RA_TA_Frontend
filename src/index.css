@@ -1,0 +1,665 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* Default variables (Theme TA) */
+:root {
+  --bg-primary: #f8f6f0;
+  --bg-secondary: #fcfbf7;
+  --accent-color: #c27d38;
+  --accent-hover: #a56223;
+  --text-primary: #2d2620;
+  --text-secondary: #706357;
+  --border-color: #e3d9cb;
+  --card-bg: #ffffff;
+  --font-sans: 'Outfit', sans-serif;
+  --font-handwritten: 'Caveat', cursive;
+  --font-mono: 'JetBrains Mono', monospace;
+  --glow-color: rgba(194, 125, 56, 0.15);
+  --bubble-user-bg: #f2e9dc;
+  --bubble-ai-bg: #ffffff;
+  --panel-glow: rgba(0, 0, 0, 0.04);
+}
+
+/* Theme RA Styles */
+.theme-ra {
+  --bg-primary: #070b13;
+  --bg-secondary: #0c1220;
+  --accent-color: #00e5ff;
+  --accent-hover: #00b4d8;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border-color: #1e293b;
+  --card-bg: #0f172a;
+  --font-sans: 'Outfit', sans-serif;
+  --font-handwritten: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --glow-color: rgba(0, 229, 255, 0.25);
+  --bubble-user-bg: #1e293b;
+  --bubble-ai-bg: #0f172a;
+  --panel-glow: rgba(0, 229, 255, 0.05);
+}
+
+/* Global resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Layout container */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--bg-primary);
+  padding: 1.5rem;
+}
+
+/* Background elements for classroom theme */
+.app-container.theme-ta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(227, 217, 203, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(227, 217, 203, 0.5) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.app-container.theme-ta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 60px;
+  width: 2px;
+  height: 100%;
+  background-color: rgba(220, 38, 38, 0.2); /* notebook margin line */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Background elements for research theme */
+.app-container.theme-ra::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(rgba(0, 229, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main workspace card styling */
+.workspace {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px var(--panel-glow), 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.theme-ra .workspace {
+  box-shadow: 0 0 40px -10px rgba(0, 229, 255, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Top control bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.theme-ra .top-bar {
+  background-color: rgba(12, 18, 32, 0.4);
+}
+
+/* System logo and info */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+  color: white;
+  box-shadow: 0 4px 10px var(--glow-color);
+}
+
+.logo-text h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.logo-text p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Toggle Switch Styling */
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-container {
+  position: relative;
+  width: 220px;
+  height: 42px;
+  background-color: var(--bubble-user-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  padding: 3px;
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  background: var(--accent-color);
+  border-radius: 22px;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease;
+  box-shadow: 0 2px 6px var(--glow-color);
+  z-index: 1;
+}
+
+.toggle-slider.ra {
+  transform: translateX(100%);
+}
+
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.toggle-btn.active {
+  color: #ffffff;
+}
+
+/* Interface content wrapper */
+.interface-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  min-height: 400px;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+/* Notebook layout lines */
+.chat-history {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+/* Empty State Styling */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  max-width: 550px;
+  margin: auto;
+  padding: 2rem 0;
+}
+
+.welcome-icon-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.welcome-icon-main {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--bubble-user-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+  font-size: 2rem;
+  box-shadow: 0 10px 20px var(--panel-glow);
+}
+
+.welcome-icon-sub {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--bg-secondary);
+}
+
+.empty-state h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.empty-state.ta h2 {
+  font-family: var(--font-sans);
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.suggestion-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 12px var(--glow-color);
+}
+
+.suggestion-icon {
+  color: var(--accent-color);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Chat bubble designs */
+.message-bubble {
+  display: flex;
+  gap: 1rem;
+  max-width: 85%;
+  align-self: flex-start;
+  animation: slideIn 0.3s ease forwards;
+}
+
+.message-bubble.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.message-bubble.user .avatar {
+  background: var(--accent-color);
+  color: white;
+  box-shadow: 0 2px 6px var(--glow-color);
+}
+
+.message-content {
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.message-bubble.user .message-content {
+  background-color: var(--bubble-user-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-top-right-radius: 4px;
+}
+
+/* TA AI Message (Handwritten / paper page tear styling) */
+.theme-ta .message-bubble.assistant .message-content {
+  background-color: var(--bubble-ai-bg);
+  border: 1px solid var(--border-color);
+  border-top-left-radius: 4px;
+  position: relative;
+  font-family: var(--font-sans);
+  background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 100% 24px;
+  line-height: 24px;
+  padding-top: 1.2rem;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.05);
+}
+
+/* RA AI Message (Futuristic tech panel style) */
+.theme-ra .message-bubble.assistant .message-content {
+  background-color: var(--bubble-ai-bg);
+  border: 1px solid var(--border-color);
+  border-top-left-radius: 4px;
+  position: relative;
+  font-family: var(--font-sans);
+  border-left: 4px solid var(--accent-color);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.03);
+}
+
+/* Footer / Input Area */
+.input-area {
+  padding: 1.25rem 2rem;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-ra .input-area {
+  background-color: rgba(12, 18, 32, 0.2);
+}
+
+.input-container {
+  display: flex;
+  gap: 0.75rem;
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 28px;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  align-items: center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-container:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 15px var(--glow-color);
+}
+
+.chat-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+  resize: none;
+  height: 24px;
+  max-height: 120px;
+}
+
+.chat-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 2px 6px var(--glow-color);
+}
+
+.send-btn:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.send-btn:disabled {
+  background-color: var(--border-color);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Animations & Loaders */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TA Classroom Loading Animation: Writing pencil indicator */
+.ta-loader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--text-secondary);
+  font-family: var(--font-handwritten);
+  font-size: 1.4rem;
+}
+
+.pencil-draw {
+  animation: pencilWiggle 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes pencilWiggle {
+  0% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  100% {
+    transform: rotate(15deg) translate(3px, -2px);
+  }
+}
+
+/* RA Cyber Loading Animation: Radar sweep scan line */
+.ra-loader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  width: 250px;
+}
+
+.radar-scan-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-color);
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.radar-bar-bg {
+  height: 4px;
+  background-color: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.radar-bar-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  animation: radarSweep 1.5s infinite linear;
+}
+
+@keyframes radarSweep {
+  0% {
+    left: -80px;
+  }
+  100% {
+    left: 250px;
+  }
+}
+
+/* Markdown Rendering Custom Styles */
+.prose {
+  word-break: break-word;
+}
+.prose ul, .prose ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose li {
+  margin-bottom: 0.25rem;
+}
+.prose p {
+  margin-bottom: 0.75rem;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--bubble-user-bg);
+  padding: 0.15rem 0.3rem;
+  border-radius: 4px;
+  color: var(--accent-color);
+}
+.theme-ra .prose code {
+  color: #5ff;
+}
+.prose pre {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: var(--text-primary);
+}
+.prose h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--text-primary);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.prose th, .prose td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.prose th {
+  background-color: var(--bubble-user-bg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .app-container {
+    padding: 0.75rem;
+  }
+  .workspace {
+    border-radius: 12px;
+  }
+  .top-bar {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .suggestions-grid {
+    grid-template-columns: 1fr;
+  }
+  .message-bubble {
+    max-width: 95%;
+  }
+  .app-container.theme-ta::after {
+    left: 30px;
+  }
+}
